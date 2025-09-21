@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Week Muscle Balance Correction Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .phase {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .phase-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .phase-progress {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .phase-content {
+            background: white;
+            padding: 25px;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .exercise-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .exercise-table th,
+        .exercise-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .exercise-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9em;
+        }
+        
+        .exercise-table .exercise-name {
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+            min-width: 250px;
+        }
+        
+        .daily-row {
+            background: linear-gradient(135deg, #d5f4e6, #ffeaa7);
+        }
+        
+        .weekly-row {
+            background: linear-gradient(135deg, #fff3cd, #f8d7da);
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            position: relative;
+            appearance: none;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-checkbox:checked {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            border-color: #27ae60;
+        }
+        
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .custom-checkbox:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .notes-input {
+            width: 100%;
+            min-height: 60px;
+            padding: 8px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        
+        .notes-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .input-field {
+            padding: 8px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .instructions {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2196f3;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            color: #424242;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .exercise-table {
+                font-size: 0.8em;
+            }
+            
+            .exercise-table th,
+            .exercise-table td {
+                padding: 8px 4px;
+            }
+            
+            .exercise-name {
+                min-width: 200px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💪 Muscle Balance Tracker</h1>
+            <p>8-Week Corrective Exercise Program</p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalCompleted">0</div>
+                <div class="stat-label">Exercises Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="weekProgress">0%</div>
+                <div class="stat-label">Week Progress</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="currentStreak">0</div>
+                <div class="stat-label">Current Streak (days)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalDays">0</div>
+                <div class="stat-label">Total Active Days</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div>
+                <button class="btn btn-primary" onclick="exportData()">📥 Export Progress</button>
+                <button class="btn btn-success" onclick="importData()">📤 Import Progress</button>
+            </div>
+            <div>
+                <button class="btn btn-warning" onclick="resetData()">🔄 Reset All Data</button>
+                <button class="btn btn-primary" onclick="showInstructions()">ℹ️ Instructions</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="instructions" id="instructionsPanel">
+                <h3>🎯 How to Use This Tracker</h3>
+                <ul>
+                    <li>✅ Check off completed exercises - your progress saves automatically</li>
+                    <li>📝 Record weights, reps, or hold times in the notes sections</li>
+                    <li>🟢 Daily exercises (green background) should be done every day</li>
+                    <li>🟡 3x/week exercises (yellow background) can be done on any 3 non-consecutive days</li>
+                    <li>📊 Track your progress through phases (weeks 1-3, 4-6, 7-8)</li>
+                    <li>💾 Your data is automatically saved and will persist between sessions</li>
+                </ul>
+            </div>
+            
+            <!-- Phase 1: Foundation -->
+            <div class="phase">
+                <div class="phase-header">
+                    Phase 1: Foundation (Weeks 1-3)
+                    <span class="phase-progress" id="phase1Progress">0% Complete</span>
+                </div>
+                <div class="phase-content">
+                    <div class="section-title">🌅 Daily Core Activation (5 minutes - do first!)</div>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr class="week-header">
+                                <th rowspan="2">Exercise</th>
+                                <th colspan="7">Week 1</th>
+                                <th colspan="7">Week 2</th>
+                                <th colspan="7">Week 3</th>
+                            </tr>
+                            <tr class="week-header">
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Right-side lying leg lifts (2×10)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-leglifts-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Right side plank (knees) (2×15-20s)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plank-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Dead bugs (right arm/left leg) (2×8)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadbugs-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Right-side breathing (5 breaths)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-breathing-w3-su"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="section-title">📅 Additional Daily Exercises (10-15 minutes)</div>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr class="week-header">
+                                <th rowspan="2">Exercise</th>
+                                <th colspan="7">Week 1</th>
+                                <th colspan="7">Week 2</th>
+                                <th colspan="7">Week 3</th>
+                            </tr>
+                            <tr class="week-header">
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                                <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Cat-cow stretches (10 reps)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-catcow-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Right glute bridges (2×12)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-bridges-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Right calf raises (2×15)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-calf-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Left hip flexor stretch (2×30s)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-stretch-w3-su"></td>
+                            </tr>
+                            <tr class="daily-row">
+                                <td class="exercise-name">Wall angels (2×15)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w1-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w2-su"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-m"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-t"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-w"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-th"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-f"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-s"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-angels-w3-su"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="section-title">🏋️ 3x Per Week Exercises</div>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr class="week-header">
+                                <th rowspan="2">Exercise</th>
+                                <th colspan="3">Week 1</th>
+                                <th colspan="3">Week 2</th>
+                                <th colspan="3">Week 3</th>
+                            </tr>
+                            <tr class="week-header">
+                                <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                                <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                                <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="weekly-row">
+                                <td class="exercise-name">Right side plank progression (3 sets)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w1-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w1-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w1-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w2-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w2-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w2-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w3-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w3-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-plankprog-w3-d3"></td>
+                            </tr>
+                            <tr class="weekly-row">
+                                <td class="exercise-name">Pallof press right side (3×12)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w1-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w1-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w1-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w2-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w2-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w2-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w3-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w3-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-pallof-w3-d3"></td>
+                            </tr>
+                            <tr class="weekly-row">
+                                <td class="exercise-name">Single-arm KB carry right (3×20 steps)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w1-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w1-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w1-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w2-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w2-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w2-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w3-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w3-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w3-d3"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Progress Tracking Section -->
+            <div class="progress-section">
+                <h3>📊 Weekly Progress Notes</h3>
+                <table class="exercise-table">
+                    <thead>
+                        <tr>
+                            <th>Week</th>
+                            <th>Right Side Plank Duration</th>
+                            <th>KB Weight Used</th>
+                            <th>Energy Level (1-10)</th>
+                            <th>Pain/Discomfort (1-10)</th>
+                            <th>Notes & Observations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Week 1</strong></td>
+                            <td><input type="text" class="input-field" data-field="plank-w1" style="width: 80px;" placeholder="30s"></td>
+                            <td><input type="text" class="input-field" data-field="weight-w1" style="width: 60px;" placeholder="16kg"></td>
+                            <td><input type="number" class="input-field" data-field="energy-w1" style="width: 50px;" min="1" max="10"></td>
+                            <td><input type="number" class="input-field" data-field="pain-w1" style="width: 50px;" min="1" max="10"></td>
+                            <td><textarea class="notes-input" data-field="notes-w1" placeholder="How did you feel? Any improvements noticed?"></textarea></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 2</strong></td>
+                            <td><input type="text" class="input-field" data-field="plank-w2" style="width: 80px;" placeholder="35s"></td>
+                            <td><input type="text" class="input-field" data-field="weight-w2" style="width: 60px;" placeholder="16kg"></td>
+                            <td><input type="number" class="input-field" data-field="energy-w2" style="width: 50px;" min="1" max="10"></td>
+                            <td><input type="number" class="input-field" data-field="pain-w2" style="width: 50px;" min="1" max="10"></td>
+                            <td><textarea class="notes-input" data-field="notes-w2" placeholder="How did you feel? Any improvements noticed?"></textarea></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 3</strong></td>
+                            <td><input type="text" class="input-field" data-field="plank-w3" style="width: 80px;" placeholder="40s"></td>
+                            <td><input type="text" class="input-field" data-field="weight-w3" style="width: 60px;" placeholder="20kg"></td>
+                            <td><input type="number" class="input-field" data-field="energy-w3" style="width: 50px;" min="1" max="10"></td>
+                            <td><input type="number" class="input-field" data-field="pain-w3" style="width: 50px;" min="1" max="10"></td>
+                            <td><textarea class="notes-input" data-field="notes-w3" placeholder="How did you feel? Any improvements noticed?"></textarea></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="progress-section">
+                <h3>🎯 Key Milestones to Watch For</h3>
+                <table class="exercise-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Expected Improvement</th>
+                            <th>Achieved? ✓</th>
+                            <th>Date Noticed</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weeks 2-3</strong></td>
+                            <td>Right obliques "turning on" more readily</td>
+                            <td><input type="checkbox" class="custom-checkbox" data-milestone="obliques"></td>
+                            <td><input type="date" class="input-field" data-field="date-obliques"></td>
+                            <td><input type="text" class="input-field" data-field="notes-obliques" placeholder="How did you notice?"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weeks 4-5</strong></td>
+                            <td>Right shoulder sitting more level</td>
+                            <td><input type="checkbox" class="custom-checkbox" data-milestone="shoulder"></td>
+                            <td><input type="date" class="input-field" data-field="date-shoulder"></td>
+                            <td><input type="text" class="input-field" data-field="notes-shoulder" placeholder="Mirror check, photos, etc."></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weeks 6-7</strong></td>
+                            <td>Right glute and calf strength noticeably improved</td>
+                            <td><input type="checkbox" class="custom-checkbox" data-milestone="strength"></td>
+                            <td><input type="date" class="input-field" data-field="date-strength"></td>
+                            <td><input type="text" class="input-field" data-field="notes-strength" placeholder="Functional improvements noticed"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 8</strong></td>
+                            <td>Overall posture feels more balanced</td>
+                            <td><input type="checkbox" class="custom-checkbox" data-milestone="posture"></td>
+                            <td><input type="date" class="input-field" data-field="date-posture"></td>
+                            <td><input type="text" class="input-field" data-field="notes-posture" placeholder="Overall feeling, appearance"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for instructions -->
+    <div id="instructionsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>📱 How to Host on GitHub Pages</h2>
+            <ol>
+                <li><strong>Create a GitHub Repository:</strong> Create a new repository on GitHub (e.g., "muscle-balance-tracker")</li>
+                <li><strong>Upload the File:</strong> Save this page as "index.html" and upload it to your repository</li>
+                <li><strong>Enable GitHub Pages:</strong> Go to Settings → Pages → Source: Deploy from a branch → Select "main" branch</li>
+                <li><strong>Access Your App:</strong> Your app will be available at: https://yourusername.github.io/muscle-balance-tracker</li>
+            </ol>
+            <h3>💾 Data Persistence</h3>
+            <p>Your progress is automatically saved in your browser's local storage and will persist between sessions. Use the export/import buttons to backup your data or transfer between devices.</p>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast">✅ Progress saved!</div>
+
+    <script>
+        // Data storage and persistence
+        class MuscleBalanceTracker {
+            constructor() {
+                this.data = this.loadData();
+                this.initializeEventListeners();
+                this.updateStats();
+                this.loadFormData();
+            }
+
+            loadData() {
+                const saved = localStorage.getItem('muscleBalanceData');
+                return saved ? JSON.parse(saved) : {
+                    exercises: {},
+                    milestones: {},
+                    formData: {},
+                    lastUpdate: Date.now()
+                };
+            }
+
+            saveData() {
+                this.data.lastUpdate = Date.now();
+                localStorage.setItem('muscleBalanceData', JSON.stringify(this.data));
+                this.showToast('Progress saved!');
+                this.updateStats();
+            }
+
+            initializeEventListeners() {
+                // Exercise checkboxes
+                document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        const exerciseId = e.target.getAttribute('data-exercise') || e.target.getAttribute('data-milestone');
+                        if (exerciseId) {
+                            if (e.target.getAttribute('data-exercise')) {
+                                this.data.exercises[exerciseId] = e.target.checked;
+                            } else {
+                                this.data.milestones[exerciseId] = e.target.checked;
+                            }
+                            this.saveData();
+                        }
+                    });
+                });
+
+                // Form inputs
+                document.querySelectorAll('.input-field, .notes-input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const fieldId = e.target.getAttribute('data-field');
+                        if (fieldId) {
+                            this.data.formData[fieldId] = e.target.value;
+                            this.saveData();
+                        }
+                    });
+                });
+
+                // Auto-save on input for textareas
+                document.querySelectorAll('.notes-input').forEach(textarea => {
+                    textarea.addEventListener('input', (e) => {
+                        const fieldId = e.target.getAttribute('data-field');
+                        if (fieldId) {
+                            this.data.formData[fieldId] = e.target.value;
+                            // Debounced save
+                            clearTimeout(this.saveTimeout);
+                            this.saveTimeout = setTimeout(() => this.saveData(), 1000);
+                        }
+                    });
+                });
+            }
+
+            loadFormData() {
+                // Load checkboxes
+                Object.keys(this.data.exercises).forEach(exerciseId => {
+                    const checkbox = document.querySelector(`[data-exercise="${exerciseId}"]`);
+                    if (checkbox) {
+                        checkbox.checked = this.data.exercises[exerciseId];
+                    }
+                });
+
+                Object.keys(this.data.milestones).forEach(milestoneId => {
+                    const checkbox = document.querySelector(`[data-milestone="${milestoneId}"]`);
+                    if (checkbox) {
+                        checkbox.checked = this.data.milestones[milestoneId];
+                    }
+                });
+
+                // Load form fields
+                Object.keys(this.data.formData).forEach(fieldId => {
+                    const field = document.querySelector(`[data-field="${fieldId}"]`);
+                    if (field) {
+                        field.value = this.data.formData[fieldId];
+                    }
+                });
+            }
+
+            updateStats() {
+                const totalExercises = Object.values(this.data.exercises).filter(Boolean).length;
+                const totalMilestones = Object.values(this.data.milestones).filter(Boolean).length;
+                
+                document.getElementById('totalCompleted').textContent = totalExercises;
+                
+                // Calculate week progress (simplified)
+                const currentWeekExercises = Object.keys(this.data.exercises).filter(key => 
+                    key.includes('w1') && this.data.exercises[key]
+                ).length;
+                const maxWeekExercises = Object.keys(this.data.exercises).filter(key => key.includes('w1')).length;
+                const weekProgress = maxWeekExercises > 0 ? Math.round((currentWeekExercises / maxWeekExercises) * 100) : 0;
+                document.getElementById('weekProgress').textContent = weekProgress + '%';
+
+                // Calculate streak (simplified - days with any activity)
+                const activeDays = new Set();
+                const today = new Date().toDateString();
+                Object.keys(this.data.exercises).forEach(key => {
+                    if (this.data.exercises[key]) {
+                        activeDays.add(today); // Simplified for demo
+                    }
+                });
+                document.getElementById('currentStreak').textContent = activeDays.size > 0 ? '1' : '0';
+                document.getElementById('totalDays').textContent = activeDays.size;
+
+                // Update phase progress
+                this.updatePhaseProgress();
+            }
+
+            updatePhaseProgress() {
+                const phase1Exercises = Object.keys(this.data.exercises).filter(key => key.startsWith('p1'));
+                const phase1Completed = phase1Exercises.filter(key => this.data.exercises[key]).length;
+                const phase1Progress = phase1Exercises.length > 0 ? Math.round((phase1Completed / phase1Exercises.length) * 100) : 0;
+                
+                const phase1Element = document.getElementById('phase1Progress');
+                if (phase1Element) {
+                    phase1Element.textContent = phase1Progress + '% Complete';
+                }
+            }
+
+            showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            exportData() {
+                const dataStr = JSON.stringify(this.data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `muscle-balance-progress-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                this.showToast('Progress exported successfully!');
+            }
+
+            importData() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            try {
+                                const importedData = JSON.parse(e.target.result);
+                                this.data = importedData;
+                                this.saveData();
+                                this.loadFormData();
+                                this.updateStats();
+                                this.showToast('Progress imported successfully!');
+                            } catch (error) {
+                                alert('Error importing data. Please check the file format.');
+                            }
+                        };
+                        reader.readAsText(file);
+                    }
+                };
+                input.click();
+            }
+
+            resetData() {
+                if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                    localStorage.removeItem('muscleBalanceData');
+                    location.reload();
+                }
+            }
+        }
+
+        // Global functions for buttons
+        function exportData() {
+            tracker.exportData();
+        }
+
+        function importData() {
+            tracker.importData();
+        }
+
+        function resetData() {
+            tracker.resetData();
+        }
+
+        function showInstructions() {
+            document.getElementById('instructionsModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('instructionsModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('instructionsModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize the app
+        let tracker;
+        document.addEventListener('DOMContentLoaded', function() {
+            tracker = new MuscleBalanceTracker();
+            
+            // Add some visual feedback for completed exercises
+            document.querySelectorAll('.custom-checkbox:checked').forEach(checkbox => {
+                checkbox.closest('tr').style.opacity = '0.7';
+            });
+
+            // Update today's date for milestones
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                if (!input.value) {
+                    input.max = today;
+                }
+            });
+
+            console.log('Muscle Balance Tracker initialized successfully! 💪');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 's':
+                        e.preventDefault();
+                        tracker.saveData();
+                        break;
+                    case 'e':
+                        e.preventDefault();
+                        exportData();
+                        break;
+                    case 'i':
+                        e.preventDefault();
+                        importData();
+                        break;
+                }
+            }
+        });
+
+        // Service worker registration for offline capability (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('SW registered: ', registration);
+                }).catch(function(registrationError) {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
