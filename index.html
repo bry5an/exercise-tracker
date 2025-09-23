@@ -285,23 +285,6 @@
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
         }
         
-        .instructions {
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            border-left: 5px solid #2196f3;
-        }
-        
-        .instructions h3 {
-            color: #1976d2;
-            margin-top: 0;
-        }
-        
-        .instructions ul {
-            color: #424242;
-        }
-        
         .modal {
             display: none;
             position: fixed;
@@ -437,22 +420,10 @@
             </div>
             <div>
                 <button class="btn btn-warning" onclick="resetData()">🔄 Reset All Data</button>
-                <button class="btn btn-primary" onclick="showInstructions()">ℹ️ Instructions</button>
             </div>
         </div>
         
         <div class="content">
-            <div class="instructions" id="instructionsPanel">
-                <h3>🎯 How to Use This Tracker</h3>
-                <ul>
-                    <li>✅ Check off completed exercises - your progress saves automatically</li>
-                    <li>📝 Record weights, reps, or hold times in the notes sections</li>
-                    <li>🟢 Daily exercises (green background) should be done every day</li>
-                    <li>🟡 3x/week exercises (yellow background) can be done on any 3 non-consecutive days</li>
-                    <li>📊 Track your progress through phases (weeks 1-3, 4-6, 7-8)</li>
-                    <li>💾 Your data is automatically saved and will persist between sessions</li>
-                </ul>
-            </div>
             
             <!-- Phase 1: Foundation -->
             <div class="phase">
@@ -767,10 +738,235 @@
                                 <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w3-d2"></td>
                                 <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-carry-w3-d3"></td>
                             </tr>
+                            <tr class="weekly-row">
+                                <td class="exercise-name">Right leg Romanian deadlifts (2x10)</td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w1-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w1-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w1-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w2-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w2-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w2-d3"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w3-d1"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w3-d2"></td>
+                                <td><input type="checkbox" class="custom-checkbox" data-exercise="p1-deadlifts-w3-d3"></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+
+        <!-- Phase 2 -->
+        <div class="phase">
+            <div class="phase-header">Phase 2: Strengthening (Weeks 4-6)</div>
+            <div class="phase-content">
+                <p><strong>Continue daily core activation routine from Phase 1</strong></p>
+                
+                <h4>Enhanced 3x Per Week Exercises</h4>
+                <table class="exercise-table">
+                    <thead>
+                        <tr class="week-header">
+                            <th rowspan="2">Exercise</th>
+                            <th colspan="3">Week 4</th>
+                            <th colspan="3">Week 5</th>
+                            <th colspan="3">Week 6</th>
+                        </tr>
+                        <tr class="week-header">
+                            <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                            <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                            <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                        </tr>
+                    </thead>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right side plank with leg lifts (3x8)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right leg step-ups (3x12)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Single KB overhead press right (3x8)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right leg single-leg deadlifts with KB (3x8)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">KB overhead carry right (3x30 steps)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right-side wood chops with band (3x12)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right leg bridges with arm reach (3x10)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Resistance band rows right (3x15)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Right-side stability plank (3x30s)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+            <div class="phase-header">Phase 3: Integration (Weeks 7-8)</div>
+            <div class="phase-content">
+                <p><strong>Continue daily core activation + integrate with regular KB routine</strong></p>
+                
+                <h4>Integrated KB Movements (3x Per Week)</h4>
+                <table class="exercise-table">
+                    <thead>
+                        <tr class="week-header">
+                            <th rowspan="2">Exercise</th>
+                            <th colspan="3">Week 7</th>
+                            <th colspan="3">Week 8</th>
+                        </tr>
+                        <tr class="week-header">
+                            <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                            <th>Day 1</th><th>Day 2</th><th>Day 3</th>
+                        </tr>
+                    </thead>
+                    <tbody class="weekly">
+                        <tr class="weekly-row">
+                            <td class="exercise">Turkish get-ups (2-3 reps right, 1 rep left)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Single KB front rack carry right (2x40 steps)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Windmills right hand KB (2x5)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Extra right arm clean & press (1-2 sets)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Unilateral KB swings right (2x15)</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                        <tr class="weekly-row">
+                            <td class="exercise">Regular 2-hand KB swings</td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                            <td><input type="checkbox" class="custom-checkbox"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
             <!-- Progress Tracking Section -->
             <div class="progress-section">
@@ -859,22 +1055,6 @@
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
-
-    <!-- Modal for instructions -->
-    <div id="instructionsModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2>📱 How to Host on GitHub Pages</h2>
-            <ol>
-                <li><strong>Create a GitHub Repository:</strong> Create a new repository on GitHub (e.g., "muscle-balance-tracker")</li>
-                <li><strong>Upload the File:</strong> Save this page as "index.html" and upload it to your repository</li>
-                <li><strong>Enable GitHub Pages:</strong> Go to Settings → Pages → Source: Deploy from a branch → Select "main" branch</li>
-                <li><strong>Access Your App:</strong> Your app will be available at: https://yourusername.github.io/muscle-balance-tracker</li>
-            </ol>
-            <h3>💾 Data Persistence</h3>
-            <p>Your progress is automatically saved in your browser's local storage and will persist between sessions. Use the export/import buttons to backup your data or transfer between devices.</p>
         </div>
     </div>
 
@@ -1080,22 +1260,6 @@
 
         function resetData() {
             tracker.resetData();
-        }
-
-        function showInstructions() {
-            document.getElementById('instructionsModal').style.display = 'block';
-        }
-
-        function closeModal() {
-            document.getElementById('instructionsModal').style.display = 'none';
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('instructionsModal');
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
         }
 
         // Initialize the app
